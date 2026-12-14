@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>HC Side Rail · 插件实际样式预览</title>
+<link rel="stylesheet" href="assets/rail.css" />
+<style>
+:root{--ink:#2C2C2A;--muted:#5F5E5A;--line:#EBEDF1}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;-webkit-font-smoothing:antialiased}
+.note{position:sticky;top:0;z-index:10;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 18px;background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.note b{color:var(--ink);font-weight:500;margin-right:4px}
+.note button{border:1px solid #E1E3E8;background:#fff;border-radius:8px;padding:5px 10px;font:12.5px/1 inherit;color:#444;cursor:pointer}
+.note button:hover{background:#F5F6F8}
+.wrap{max-width:1180px;margin:0 auto;padding:0 44px 80px}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid #F2F3F6}
+.logo{font-size:13px;font-weight:600;letter-spacing:.16em}
+.menu{display:flex;gap:20px}
+.menu i{display:block;width:56px;height:8px;border-radius:5px;background:#E9EBEF}
+.hero{padding:54px 0 26px;max-width:660px}
+.hero h1{margin:0 0 14px;font-size:32px;line-height:1.26;font-weight:600;letter-spacing:-.01em}
+.hero p{margin:0 0 6px;height:9px;border-radius:5px;background:#EDEEF2}
+.hero p.s{width:62%}
+.cta{display:flex;gap:10px;margin-top:24px}
+.cta i{display:block;height:36px;border-radius:8px}
+.cta .a{width:128px;background:#1F2937}
+.cta .b{width:108px;background:#F1F2F5}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.card{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.card .t{height:112px;background:#F3F4F7}
+.card .c{padding:12px}
+.card .c i{display:block;height:8px;border-radius:4px;background:#EDEEF2;margin-bottom:7px}
+.card .c i:last-child{width:58%}
+.tip{margin-top:34px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;font-size:12.5px;color:var(--muted);line-height:1.7}
+</style>
+</head>
+<body>
+
+<div class="note">
+  <b>插件实际样式</b>
+  <span>以下 CSS 与 rail.css 完全一致，改风格只是换根元素 class</span>
+  <button data-style="line">白底线稿</button>
+  <button data-style="solid">彩色圆底</button>
+  <button data-style="tint">品牌浅底</button>
+  <button id="posBtn">切到右下</button>
+</div>
+
+<div class="wrap">
+  <div class="nav"><div class="logo">HECRAFTS</div><div class="menu"><i></i><i></i><i></i><i></i></div></div>
+  <div class="hero">
+    <h1>Custom metal crafts, made your way</h1>
+    <p></p><p></p><p class="s"></p>
+    <div class="cta"><i class="a"></i><i class="b"></i></div>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="t"></div><div class="c"><i></i><i></i></div></div>
+    <div class="card"><div class="t"></div><div class="c"><i></i><i></i></div></div>
+    <div class="card"><div class="t"></div><div class="c"><i></i><i></i></div></div>
+  </div>
+  <div class="tip">点「在线沟通」会按真实逻辑调用 <code>window.Chatdesk.open()</code>，本页没有该函数，所以会退化成 <code>#chatdesk</code> 跳转（地址栏会变化，属正常）。点「微信」会弹二维码层，二维码是本页临时生成的假图。</div>
+</div>
+
+<div id="hecora-rail" class="hecora-rail hecora-style-line" data-mobile="bubble" style="--hecora-x:24px;--hecora-y:24px;--hecora-w:78px" role="complementary" aria-label="联系方式">
+
+  <button type="button" class="hecora-item" data-act="chat" style="--c:#1972F5" aria-label="在线沟通">
+    <span class="hecora-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.4 5.4h15.2a1.6 1.6 0 0 1 1.6 1.6v7.6a1.6 1.6 0 0 1-1.6 1.6h-7.4l-4 3.2v-3.2H4.4a1.6 1.6 0 0 1-1.6-1.6V7a1.6 1.6 0 0 1 1.6-1.6Z"/><circle cx="8.6" cy="10.8" r=".95" fill="currentColor" stroke="none"/><circle cx="12" cy="10.8" r=".95" fill="currentColor" stroke="none"/><circle cx="15.4" cy="10.8" r=".95" fill="currentColor" stroke="none"/></svg></span>
+    <span class="hecora-tx">在线沟通</span>
+  </button>
+
+  <a class="hecora-item" href="/quote/" style="--c:#2B7DE9" aria-label="获取报价">
+    <span class="hecora-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 2.8h7.6l4.4 4.4V20a1.2 1.2 0 0 1-1.2 1.2H6.2A1.2 1.2 0 0 1 5 20V4a1.2 1.2 0 0 1 1.2-1.2Z"/><path d="M13.6 2.9V7.4h4.5"/><path d="M8.6 11.6h6.6M8.6 14.8h6.6M8.6 18h4.2"/></svg></span>
+    <span class="hecora-tx">获取报价</span>
+  </a>
+
+  <div class="hecora-sep" aria-hidden="true"></div>
+
+  <a class="hecora-item" href="https://wa.me/8613800000000" target="_blank" rel="noopener noreferrer" style="--c:#25D366" aria-label="WhatsApp">
+    <span class="hecora-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2a8.8 8.8 0 0 0-7.5 13.4L3.2 20.8l4.3-1.2A8.8 8.8 0 1 0 12 3.2Z"/><path d="M8.9 8.3c.2-.4.4-.5.7-.5h.5c.2 0 .3.1.4.4l.6 1.4c.1.3 0 .5-.1.6l-.4.5c-.2.2-.2.3 0 .6.4.7 1.1 1.3 1.8 1.7.3.1.4.1.6-.1l.5-.5c.2-.2.3-.2.5-.1l1.4.6c.3.1.4.3.4.5 0 .8-.4 1.5-1.1 1.8-1.4.5-3.4-.3-4.8-1.7-1.2-1.2-1.9-2.7-1.8-3.9 0-.4.1-.7.3-1Z"/></svg></span>
+    <span class="hecora-tx">WhatsApp</span>
+  </a>
+
+  <a class="hecora-item" href="mailto:sales@hecrafts.com" style="--c:#F0435F" aria-label="邮件">
+    <span class="hecora-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.6" y="5.2" width="18.8" height="13.6" rx="2.2"/><path d="m3.6 6.8 8.4 6.1 8.4-6.1"/></svg></span>
+    <span class="hecora-tx">邮件</span>
+  </a>
+
+  <button type="button" class="hecora-item" data-act="qr" data-qr="" style="--c:#07C160" aria-label="微信">
+    <span class="hecora-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.8 4.6c-3.5 0-6.3 2.2-6.3 4.9 0 1.5.8 2.9 2.1 3.8l-.5 1.9 2.2-1c.8.2 1.6.3 2.5.3"/><path d="M9.8 4.6c3.4 0 6.2 2.2 6.2 4.9s-2.8 4.9-6.2 4.9"/><path d="M15.9 9.6c2.6.2 4.5 2 4.5 4.1 0 1.3-.7 2.5-1.8 3.2l.5 1.6-1.9-.9c-.6.1-1.1.2-1.7.2-2.4 0-4.4-1.4-4.8-3.2"/><circle cx="7.6" cy="8.9" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="8.9" r=".9" fill="currentColor" stroke="none"/></svg></span>
+    <span class="hecora-tx">微信</span>
+  </button>
+
+  <div class="hecora-sep" aria-hidden="true"></div>
+
+  <button type="button" class="hecora-item hecora-toggle" data-act="toggle" style="--c:#8A8984" aria-label="收起">
+    <span class="hecora-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></svg></span>
+    <span class="hecora-tx">收起</span>
+  </button>
+
+  <button type="button" class="hecora-mini" data-act="toggle" aria-label="展开">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m7 14 5-5 5 5"/></svg>
+  </button>
+</div>
+
+<div id="hecora-qrbox" class="hecora-qrbox" role="dialog" aria-modal="true" aria-hidden="true" hidden>
+  <div class="hecora-qr-card">
+    <button type="button" class="hecora-qr-close" data-act="qrclose" aria-label="关闭">&times;</button>
+    <img alt="" src="" />
+  </div>
+</div>
+
+<script src="assets/rail.js"></script>
+<script>
+(function () {
+  var rail = document.getElementById('hecora-rail');
+
+  document.querySelectorAll('.note [data-style]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      rail.className = 'hecora-rail hecora-style-' + b.getAttribute('data-style')
+        + (rail.classList.contains('hecora-bottom') ? ' hecora-bottom' : '');
+    });
+  });
+
+  document.getElementById('posBtn').addEventListener('click', function () {
+    var bottom = rail.classList.toggle('hecora-bottom');
+    this.textContent = bottom ? '切回居中' : '切到右下';
+  });
+
+  function fakeQr() {
+    var c = document.createElement('canvas');
+    c.width = 220; c.height = 220;
+    var x = c.getContext('2d');
+    x.fillStyle = '#fff'; x.fillRect(0, 0, 220, 220);
+    x.fillStyle = '#111';
+    for (var i = 0; i < 25; i++) {
+      for (var j = 0; j < 25; j++) {
+        if (Math.random() > 0.55) { x.fillRect(i * 8 + 6, j * 8 + 6, 8, 8); }
+      }
+    }
+    function eye(px, py) {
+      x.fillStyle = '#fff'; x.fillRect(px, py, 52, 52);
+      x.fillStyle = '#111'; x.fillRect(px + 4, py + 4, 44, 44);
+      x.fillStyle = '#fff'; x.fillRect(px + 12, py + 12, 28, 28);
+      x.fillStyle = '#111'; x.fillRect(px + 18, py + 18, 16, 16);
+    }
+    eye(10, 10); eye(158, 10); eye(10, 158);
+    return c.toDataURL();
+  }
+
+  document.querySelector('[data-act="qr"]').setAttribute('data-qr', fakeQr());
+})();
+</script>
+</body>
+</html>
